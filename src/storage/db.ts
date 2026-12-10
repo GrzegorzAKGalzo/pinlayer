@@ -1,4 +1,4 @@
-import { openDB, type DBSchema } from 'idb'
+import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import type { MapRecord, Pin } from './types'
 
 const DB_NAME = 'pinlayer'
@@ -20,7 +20,9 @@ export interface PinLayerDb extends DBSchema {
   }
 }
 
-export async function openDb() {
+let dbPromise: Promise<IDBPDatabase<PinLayerDb>> | null = null
+
+async function connect(): Promise<IDBPDatabase<PinLayerDb>> {
   const db = await openDB<PinLayerDb>(DB_NAME, DB_VERSION, {
     upgrade(db, oldVersion) {
       if (oldVersion < 1) {
@@ -32,7 +34,27 @@ export async function openDb() {
     },
     blocking() {
       db.close()
+      dbPromise = null
     },
   })
   return db
+}
+
+export function openDb(): Promise<IDBPDatabase<PinLayerDb>> {
+  if (!dbPromise) {
+    dbPromise = connect().catch((error) => {
+      dbPromise = null
+      throw error
+    })
+  }
+  return dbPromise
+}
+
+export async function closeDb(): Promise<void> {
+  const pending = dbPromise
+  dbPromise = null
+  if (pending) {
+    const db = await pending
+    db.close()
+  }
 }
