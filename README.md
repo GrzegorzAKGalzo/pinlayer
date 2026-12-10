@@ -1,32 +1,62 @@
-# React + TypeScript + Vite
+# PinLayer
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A web app for placing pins on your own map images. Upload a map (for example from a game), drop pins with icons and descriptions, and keep everything in your browser. No account or backend needed.
 
-Currently, two official plugins are available:
+> 🚧 **Work in progress.** The project is in its initial setup phase. Features listed below are planned, not yet available.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Planned features
 
-## React Compiler
+- Upload multiple map images (PNG, JPG, WebP)
+- Pan and zoom the map with mouse and touch
+- Add, edit and delete pins with an icon, color, title and description
+- Searchable pin list with icon filtering
+- Export and import maps as `.pinlayer.json` files
+- All data stays in the browser (IndexedDB)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the Oxlint configuration
+React 19 · TypeScript 7 · Vite 8 · Tailwind CSS 4 · Vitest + React Testing Library · oxlint · Prettier
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Requirements
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- [Node.js](https://nodejs.org/) 24 or newer (see [`.nvmrc`](.nvmrc))
+- npm (bundled with Node.js)
+
+## Getting started
+
+```bash
+git clone https://github.com/GrzegorzAKGalzo/pinlayer.git
+cd pinlayer
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open the URL printed in the terminal (by default http://localhost:5173).
+
+## Production build locally
+
+```bash
+npm run build
+npm run preview
+```
+
+`preview` serves the built `dist/` folder, which is exactly what gets deployed. If something works in `dev` but not in `preview`, it will not work in production either.
+
+## Scripts
+
+| Script                 | Description                                                 |
+| ---------------------- | ----------------------------------------------------------- |
+| `npm run dev`          | Start the development server with hot reload                |
+| `npm run build`        | Type-check and build the app into `dist/`                   |
+| `npm run preview`      | Serve the production build locally                          |
+| `npm run lint`         | Lint the code with oxlint                                   |
+| `npm run format`       | Format all files with Prettier                              |
+| `npm run format:check` | Check formatting without changing files                     |
+| `npm run typecheck`    | Run the TypeScript compiler without emitting files          |
+| `npm test`             | Run the test suite once                                     |
+| `npm run test:watch`   | Run tests in watch mode                                     |
+| `npm run check`        | Run lint, format check, type check, tests and build in turn |
+
+## License
+
+[MIT](LICENSE)
