@@ -1,12 +1,10 @@
 function App() {
   return (
     <main>
-      <h1 className="text-black text-center bg-amber-100 text-xl font-bold">
-        PinLayer
-      </h1>
-      <p className="text-cneter">Twoje mapy z pinezkami</p>
+      <h1 className="bg-amber-100 text-center text-xl font-bold text-black">PinLayer</h1>
+      <p className="text-center">Twoje mapy z pinezkami</p>
     </main>
-  );
+  )
 }
 
-export default App;
+export default App
