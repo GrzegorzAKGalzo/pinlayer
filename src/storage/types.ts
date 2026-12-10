@@ -18,3 +18,6 @@ export type Pin = {
   createdAt: string
   updatedAt: string
 }
+
+export type NewMapInput = Omit<MapRecord, 'id' | 'createdAt' | 'updatedAt'> & { image: Blob }
+export type MapSummary = MapRecord & { pinCount: number }
