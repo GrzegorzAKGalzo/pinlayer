@@ -4,7 +4,7 @@ export default function RootLayout() {
   return (
     <>
       <header>
-        <nav>
+        <nav className="">
           <NavLink to="/">PinLayer</NavLink>
         </nav>
       </header>
