@@ -3,12 +3,12 @@ import { NavLink, Outlet } from 'react-router'
 export default function RootLayout() {
   return (
     <>
-      <header>
+      <header className="border-b-2 border-surface-raised bg-surface p-4">
         <nav className="">
           <NavLink to="/">PinLayer</NavLink>
         </nav>
       </header>
-      <main>
+      <main className="mt-5">
         <Outlet />
       </main>
     </>
