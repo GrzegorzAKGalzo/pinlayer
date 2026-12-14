@@ -3,6 +3,7 @@ import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { describe, expect, it } from 'vitest'
 import { routes } from './router'
+import RouteError from './RouteError'
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
@@ -39,5 +40,19 @@ describe('routing', () => {
       'href',
       '/',
     )
+  })
+  it('shows a generic message for an unexpected error', async () => {
+    const router = createMemoryRouter([
+      {
+        path: '/',
+        ErrorBoundary: RouteError,
+        loader: () => {
+          throw new Error('Boom')
+        },
+      },
+    ])
+    render(<RouterProvider router={router} />)
+
+    expect(await screen.findByRole('heading', { name: 'Coś poszło nie tak' })).toBeInTheDocument()
   })
 })
