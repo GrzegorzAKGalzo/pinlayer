@@ -16,14 +16,19 @@
 @layer base {
   html {
     color-scheme: dark;
+    min-height: 100vh;
   }
   body {
     @apply bg-bg text-text;
+    min-height: 100vh;
   }
   *:focus-visible {
     @apply outline-2 outline-accent;
   }
   .title {
     @apply text-2xl font-bold uppercase;
+  }
+  main {
+    @apply h-full;
   }
 }

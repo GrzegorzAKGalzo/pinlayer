@@ -1,7 +1,7 @@
 import { data, type RouteObject } from 'react-router'
 import RootLayout from './RootLayout'
 import RouteError from './RouteError'
-import MapsListPage from '../features/maps/MapsListPage'
+import MapsListPage, { MapsListPageLoader } from '../features/maps/MapsListPage'
 import MapPage from '../features/viewer/MapPage'
 
 export const routes: RouteObject[] = [
@@ -13,7 +13,7 @@ export const routes: RouteObject[] = [
       {
         ErrorBoundary: RouteError,
         children: [
-          { index: true, Component: MapsListPage },
+          { index: true, Component: MapsListPage, loader: MapsListPageLoader },
           { path: 'maps/:id', Component: MapPage },
           {
             path: '*',
