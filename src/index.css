@@ -23,4 +23,7 @@
   *:focus-visible {
     @apply outline-2 outline-accent;
   }
+  .title {
+    @apply text-2xl font-bold uppercase;
+  }
 }
